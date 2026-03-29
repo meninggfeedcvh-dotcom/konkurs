@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: contest-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DB_NAME
+        value: contest_bot.db
+    disk:
+      name: contest-db
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
